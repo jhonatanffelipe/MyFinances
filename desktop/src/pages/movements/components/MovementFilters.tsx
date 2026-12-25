@@ -140,9 +140,9 @@ export function MovementFilters({
   return (
     <Paper className="p-4 border border-slate-100 shadow-sm rounded-2xl bg-white space-y-4">
       {/* Top Bar: Search Inputs + Botões de Ação */}
-      <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
-        <div className="flex flex-col sm:flex-row items-center gap-2 flex-1 max-w-2xl">
-          <div className="w-full sm:flex-1">
+      <div className="flex flex-col min-[1440px]:flex-row items-stretch min-[1440px]:items-center justify-between gap-3">
+        <div className="flex flex-col min-[560px]:flex-row items-center gap-2 flex-1 min-[1440px]:max-w-2xl">
+          <div className="w-full min-[560px]:flex-1">
             <TextField
               size="small"
               fullWidth
@@ -160,7 +160,7 @@ export function MovementFilters({
             />
           </div>
 
-          <div className="w-full sm:flex-1">
+          <div className="w-full min-[560px]:flex-1">
             <TextField
               size="small"
               fullWidth
@@ -235,7 +235,7 @@ export function MovementFilters({
       <Collapse in={isFiltersVisible}>
         <div className="space-y-4 pt-1">
           {/* Filter Fields Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-1 border-t border-slate-100">
+          <div className="grid grid-cols-1 min-[560px]:grid-cols-2 md:grid-cols-3 min-[1100px]:grid-cols-6 gap-3 pt-1 border-t border-slate-100">
         {/* De */}
         <DatePicker
           label="De"

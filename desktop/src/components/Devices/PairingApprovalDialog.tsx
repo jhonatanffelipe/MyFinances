@@ -56,7 +56,7 @@ export function PairingApprovalDialog() {
           ) : null}
           .
         </p>
-        <p className="text-xs text-slate-500">Só permita se for o seu celular e você acabou de ler o QR.</p>
+        <p className="text-xs text-slate-500">Só permita se for o seu aparelho e você acabou de ler o QR.</p>
         {error && <p className="text-xs text-red-600">{error}</p>}
       </DialogContent>
       <DialogActions className="px-6 pb-5 pt-2 flex justify-end gap-2">

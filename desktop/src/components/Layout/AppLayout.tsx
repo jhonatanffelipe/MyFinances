@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Wallet,
@@ -9,12 +9,14 @@ import {
   Tags,
   CreditCard as CreditCardIcon,
   LogOut,
+  Menu as MenuIcon,
   User,
   Users,
 } from 'lucide-react';
 import { Menu, MenuItem, ListItemIcon, ListItemText } from '@mui/material';
 import { useAppState } from '../../contexts/AppStateContext';
 import { PairingApprovalDialog } from '../Devices/PairingApprovalDialog';
+import { platform } from '../../platform';
 import { MemberAvatar } from '../Members/MemberAvatar';
 import { SyncIndicator } from '../Sync/SyncIndicator';
 import { FamilySwitcher } from './FamilySwitcher';
@@ -83,9 +85,13 @@ export function AppLayout() {
   const navigate = useNavigate();
   const { state, dataVersion, requestSignOut } = useAppState();
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
+  // Abaixo de 960 px (tablet em retrato) a barra lateral vira uma gaveta
+  const [navOpen, setNavOpen] = useState(false);
   const user = state.user!;
 
   const currentPath = location.pathname;
+  useEffect(() => setNavOpen(false), [currentPath, state.activeFamilyId]);
+
   const pageMeta = PAGE_METADATA[currentPath] || {
     title: 'MyFinances',
     subtitle: 'Controle Financeiro da Família',
@@ -107,7 +113,20 @@ export function AppLayout() {
   return (
     <div className="flex h-screen w-screen bg-slate-50/60 overflow-hidden font-sans">
       {/* Left Sidebar */}
-      <aside className="w-64 bg-[#0b132b] text-slate-100 flex flex-col justify-between shadow-2xl z-10 flex-shrink-0 select-none">
+      {navOpen && (
+        <div
+          data-nav-overlay
+          onClick={() => setNavOpen(false)}
+          className="fixed inset-0 z-30 bg-slate-900/50 min-[960px]:hidden"
+          aria-hidden
+        />
+      )}
+      <aside
+        id="app-nav"
+        className={`fixed inset-y-0 left-0 z-40 min-[960px]:static min-[960px]:z-10 min-[960px]:visible min-[960px]:translate-x-0 transition-[transform,visibility] duration-200 w-64 bg-[#0b132b] text-slate-100 flex flex-col justify-between shadow-2xl flex-shrink-0 select-none ${
+          navOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'
+        }`}
+      >
         <div className="min-h-0 overflow-y-auto">
           {/* Logo Header */}
           <div className="p-6 flex items-center gap-3">
@@ -189,10 +208,20 @@ export function AppLayout() {
       </aside>
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col h-full overflow-hidden">
+      <div className="flex-1 min-w-0 flex flex-col h-full overflow-hidden">
         {/* Top Header matching Figma Screen Top-Line */}
-        <header className="px-8 pt-7 pb-4 flex items-center justify-between flex-shrink-0">
-          <div>
+        <header className="px-5 min-[960px]:px-8 pt-5 min-[960px]:pt-7 pb-4 flex items-center gap-3 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => setNavOpen(true)}
+            aria-label="Abrir menu"
+            aria-expanded={navOpen}
+            aria-controls="app-nav"
+            className="min-[960px]:hidden w-11 h-11 flex-shrink-0 rounded-xl bg-white border border-slate-200 text-slate-700 flex items-center justify-center shadow-sm cursor-pointer"
+          >
+            <MenuIcon className="w-5 h-5" />
+          </button>
+          <div className="flex-1 min-w-0">
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
               {pageMeta.title}
             </h1>
@@ -204,7 +233,7 @@ export function AppLayout() {
           {/* User Profile on top-right */}
           <div
             onClick={handleProfileClick}
-            className="flex items-center gap-3 cursor-pointer p-1 rounded-xl hover:bg-slate-100 transition-colors"
+            className="flex items-center gap-3 cursor-pointer p-1 rounded-xl hover:bg-slate-100 transition-colors flex-shrink-0"
           >
             <span className="text-sm font-bold text-slate-800 hidden sm:inline">
               {user.name}
@@ -256,10 +285,10 @@ export function AppLayout() {
         </header>
 
         {/* Scrollable Page Body */}
-        <main className="flex-1 overflow-y-auto px-8 pb-8 pt-2">
+        <main className="flex-1 overflow-y-auto px-5 min-[960px]:px-8 pb-8 pt-2">
           {!state.online && (
             <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-100/80 px-4 py-2.5 text-xs text-slate-600">
-              Você está offline. Pode continuar usando normalmente: as alterações ficam neste computador e sobem quando a internet voltar.
+              Você está offline. Pode continuar usando normalmente: as alterações ficam {platform.here} e sobem quando a internet voltar.
             </div>
           )}
           {/* A key recarrega a página quando chegam dados de outro aparelho ou a família muda */}

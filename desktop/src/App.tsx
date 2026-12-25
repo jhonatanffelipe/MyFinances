@@ -1,10 +1,13 @@
 import { CssBaseline, ThemeProvider, createTheme } from '@mui/material';
 import { ptBR } from '@mui/material/locale';
+import { ptBR as datePickersPtBR } from '@mui/x-date-pickers/locales';
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import 'dayjs/locale/pt-br';
 import { AppRoutes } from './routes/AppRoutes';
 import { AppStateProvider } from './contexts/AppStateContext';
+
+const DATE_PICKER_TEXTS = datePickersPtBR.components.MuiLocalizationProvider.defaultProps.localeText;
 
 const theme = createTheme(
   {
@@ -104,7 +107,7 @@ export default function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br">
+      <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale="pt-br" localeText={DATE_PICKER_TEXTS}>
         <AppStateProvider>
           <AppRoutes />
         </AppStateProvider>

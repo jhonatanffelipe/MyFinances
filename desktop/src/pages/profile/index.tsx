@@ -22,6 +22,13 @@ import { MemberAvatar } from '../../components/Members/MemberAvatar';
 import { timeAgo } from '../../components/Sync/SyncIndicator';
 import { useAppState, useCanManageFamily } from '../../contexts/AppStateContext';
 import type { DeviceView } from '../../interfaces/AppBridge';
+import { platform } from '../../platform';
+
+/** O tablet se registra como Android; o nome dele termina em "(tablet)". */
+function platformLabel(d: DeviceView) {
+  if (d.platform === 'desktop') return 'Computador';
+  return d.deviceName.endsWith('(tablet)') ? 'Tablet' : 'Celular';
+}
 
 type Feedback = { type: 'success' | 'error'; message: string } | null;
 
@@ -301,13 +308,13 @@ export function ProfilePage() {
                         <div className="min-w-0">
                           <p className="text-xs font-bold text-slate-800 truncate">{d.deviceName}</p>
                           <p className="text-[11px] text-slate-500">
-                            {d.platform === 'desktop' ? 'Computador' : 'Celular'} · ativo {timeAgo(d.lastSeenAt)}
+                            {platformLabel(d)} · ativo {timeAgo(d.lastSeenAt)}
                           </p>
                         </div>
                       </div>
                       {d.current ? (
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 flex-shrink-0">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> Este computador
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> {platform.thisDevice}
                         </span>
                       ) : (
                         <button
@@ -343,6 +350,15 @@ export function ProfilePage() {
                 <span className="text-[11px] font-semibold">Alterar foto</span>
               </button>
             </div>
+            {/* Sem mouse não há hover: o botão sobre a foto ficaria invisível */}
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={!state.online}
+              className="hidden [@media(hover:none)]:inline-flex items-center gap-1 px-2.5 py-1.5 mb-3 rounded-lg text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 disabled:opacity-50"
+            >
+              <Camera className="w-3.5 h-3.5" /> Alterar foto
+            </button>
             {avatar && (
               <button
                 type="button"

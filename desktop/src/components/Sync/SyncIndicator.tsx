@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, CloudOff, Loader2, RefreshCw, CheckCircle2 } from 'lucide-react';
 import { useAppState } from '../../contexts/AppStateContext';
+import { platform } from '../../platform';
 import { SyncDetailsDialog } from './SyncDetailsDialog';
 
 export function timeAgo(iso: string | null) {
@@ -34,7 +35,7 @@ export function SyncIndicator() {
     dot = 'bg-slate-400';
     Icon = CloudOff;
     title = 'Offline';
-    detail = sync.pending > 0 ? `${sync.pending} pendente(s) · sobem quando voltar a internet` : 'Tudo salvo neste computador';
+    detail = sync.pending > 0 ? `${sync.pending} pendente(s) · sobem quando voltar a internet` : `Tudo salvo ${platform.here}`;
   } else if (sync.phase === 'syncing') {
     dot = 'bg-sky-400 shadow-sky-500/50 animate-pulse';
     Icon = Loader2;

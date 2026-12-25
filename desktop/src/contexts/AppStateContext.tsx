@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { IDLE_SYNC_STATUS, INITIAL_APP_STATE } from '@myfinances/core';
+import { platform } from '../platform';
 import type { AppState, PairingRequestView, SyncStatusView } from '../interfaces/AppBridge';
 
 interface AppStateContextValue {
@@ -111,7 +112,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         onClose={() => setSignOutConfirm(null)}
         onConfirm={() => signOutNow(signOutConfirm?.forgetConnection ?? false)}
       >
-        Há <strong className="text-slate-900">{signOutConfirm?.pending} alteração(ões)</strong> feitas neste computador que ainda não
+        Há <strong className="text-slate-900">{signOutConfirm?.pending} alteração(ões)</strong> feitas {platform.here} que ainda não
         chegaram ao banco. Conecte-se à internet e aguarde a sincronização para não perdê-las.
       </ConfirmDialog>
     </AppStateContext.Provider>

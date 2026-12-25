@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ClipboardCopy, Database, ExternalLink, KeyRound, Ticket } from 'lucide-react';
 import { useAppState } from '../../contexts/AppStateContext';
+import { platform } from '../../platform';
 import { ErrorBox, Field, PrimaryButton, SecondaryButton, Shell, SuccessBox, Tabs, useAction } from '../../components/ui';
 
 /**
@@ -9,7 +10,8 @@ import { ErrorBox, Field, PrimaryButton, SecondaryButton, Shell, SuccessBox, Tab
  */
 export function ConnectView() {
   const { apply } = useAppState();
-  const [tab, setTab] = useState<'own' | 'invite'>('own');
+  const { ConnectByQr } = platform;
+  const [tab, setTab] = useState<'qr' | 'own' | 'invite'>(ConnectByQr ? 'qr' : 'own');
   const [url, setUrl] = useState('');
   const [key, setKey] = useState('');
   const [code, setCode] = useState('');
@@ -45,7 +47,7 @@ export function ConnectView() {
     <Shell
       icon={Database}
       title="Conectar ao seu banco"
-      subtitle="Na v2 os dados ficam no seu próprio projeto Supabase e numa cópia neste computador, que funciona sem internet."
+      subtitle={`Na v2 os dados ficam no seu próprio projeto Supabase e numa cópia ${platform.here}, que funciona sem internet.`}
       wide
     >
       <Tabs
@@ -55,6 +57,7 @@ export function ConnectView() {
           action.setError(null);
         }}
         options={[
+          ...(ConnectByQr ? [{ value: 'qr' as const, label: 'Ler QR do computador' }] : []),
           { value: 'own', label: 'Criar meu banco' },
           { value: 'invite', label: 'Tenho um código de convite' },
         ]}
@@ -63,7 +66,9 @@ export function ConnectView() {
       <ErrorBox message={action.error} />
       <SuccessBox message={checked} />
 
-      {tab === 'own' ? (
+      {tab === 'qr' && ConnectByQr ? (
+        <ConnectByQr />
+      ) : tab === 'own' ? (
         <form onSubmit={save} className="space-y-4">
           <ol className="text-xs text-slate-600 space-y-2 bg-slate-50 border border-slate-100 rounded-2xl p-4 list-decimal list-inside leading-relaxed">
             <li>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Button, Dialog, DialogActions, DialogContent, DialogTitle, IconButton } from '@mui/material';
 import { RefreshCw, Trash2, X } from 'lucide-react';
 import { useAppState } from '../../contexts/AppStateContext';
+import { platform } from '../../platform';
 import type { SyncFailedItem } from '../../interfaces/AppBridge';
 import { timeAgo } from './SyncIndicator';
 
@@ -60,7 +61,7 @@ export function SyncDetailsDialog({ open, onClose }: { open: boolean; onClose: (
       </div>
       <DialogContent className="px-6 pt-3 space-y-4">
         <p className="text-xs text-slate-500">
-          Tudo é salvo primeiro neste computador e enviado ao banco da família quando há internet. Sem internet, o app continua
+          Tudo é salvo primeiro {platform.here} e enviado ao banco da família quando há internet. Sem internet, o app continua
           funcionando normalmente.
         </p>
         <div className="divide-y divide-slate-100 text-xs border border-slate-100 rounded-2xl px-4">

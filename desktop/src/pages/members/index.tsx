@@ -132,7 +132,7 @@ export function MembersPage() {
         </div>
         <DialogContent className="px-6 pt-3 pb-6 flex flex-col items-center gap-4 text-center">
           <p className="text-xs text-slate-500">
-            No celular, leia o QR. No computador, a pessoa escolhe <strong>Tenho um código de convite</strong> e cola o código. O
+            No celular ou tablet, leia o QR. No computador, a pessoa escolhe <strong>Tenho um código de convite</strong> e cola o código. O
             convite vale por 7 dias e funciona uma vez.
           </p>
           {invite && <img src={invite.qrDataUrl} alt="QR do convite" className="w-56 h-56 rounded-2xl border border-slate-200" />}

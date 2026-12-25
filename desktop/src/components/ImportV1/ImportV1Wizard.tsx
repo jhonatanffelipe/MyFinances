@@ -3,6 +3,7 @@ import { LinearProgress } from '@mui/material';
 import { AlertTriangle, CheckCircle2, CloudUpload, Database, FileUp } from 'lucide-react';
 import { MemberSelect } from '../Members/MemberSelect';
 import { useAppState } from '../../contexts/AppStateContext';
+import { platform } from '../../platform';
 import type { V1FileView, V1ImportProgress, V1ImportReport } from '../../interfaces/AppBridge';
 
 const STEP_LABEL: Record<V1ImportProgress['step'], string> = {
@@ -96,7 +97,7 @@ export function ImportV1Wizard({ onDone }: { onDone: () => void }) {
           {toSend.current === 0 || sync.pending === 0 ? (
             <p className="text-xs text-emerald-700">Tudo enviado. Os outros aparelhos recebem na próxima sincronização.</p>
           ) : offline ? (
-            <p className="text-xs text-slate-500">Sem internet: {sync.pending} alteração(ões) ficam neste computador e sobem quando a conexão voltar.</p>
+            <p className="text-xs text-slate-500">Sem internet: {sync.pending} alteração(ões) ficam {platform.here} e sobem quando a conexão voltar.</p>
           ) : (
             <>
               <LinearProgress variant="determinate" value={(sent / toSend.current) * 100} color="success" className="rounded-full h-2" />
@@ -143,7 +144,7 @@ export function ImportV1Wizard({ onDone }: { onDone: () => void }) {
             {progress.done} de {progress.total} lançamentos
           </p>
         )}
-        <p className="text-[11px] text-slate-400">Funciona sem internet: os dados entram neste computador e são enviados depois.</p>
+        <p className="text-[11px] text-slate-400">Funciona sem internet: os dados entram {platform.here} e são enviados depois.</p>
       </div>
     );
   }

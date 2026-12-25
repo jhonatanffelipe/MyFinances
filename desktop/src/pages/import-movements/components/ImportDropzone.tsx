@@ -3,6 +3,7 @@ import { UploadCloud, FileSpreadsheet, Loader2, ArrowLeft, Sparkles } from 'luci
 import { Button, Paper } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { ImportBankType } from '../../../interfaces/IElectronBridge';
+import { platform } from '../../../platform';
 
 interface ImportDropzoneProps {
   parsing: boolean;
@@ -145,7 +146,15 @@ export function ImportDropzone({
             : 'Importe sua fatura do Nubank ou Banco Inter'}
         </h2>
         <p className="text-sm text-slate-500 max-w-md mx-auto mb-8 leading-relaxed">
-          Arraste e solte o arquivo <span className="font-mono text-xs font-semibold text-slate-700">.csv</span> aqui ou clique no botão abaixo para selecionar do seu computador.
+          {platform.id === 'tablet' ? (
+            <>
+              Toque no botão abaixo e escolha o arquivo <span className="font-mono text-xs font-semibold text-slate-700">.csv</span> em Downloads, no Drive ou em outro app.
+            </>
+          ) : (
+            <>
+              Arraste e solte o arquivo <span className="font-mono text-xs font-semibold text-slate-700">.csv</span> aqui ou clique no botão abaixo para selecionar do seu computador.
+            </>
+          )}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center gap-3">
@@ -159,14 +168,16 @@ export function ImportDropzone({
             {parsing ? 'Lendo arquivo...' : 'Selecionar Arquivo CSV'}
           </Button>
 
-          <Button
-            variant="outlined"
-            disabled={parsing}
-            onClick={() => fileInputRef.current?.click()}
-            className="border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl px-5 py-3 normal-case text-sm"
-          >
-            Navegador de arquivos
-          </Button>
+          {platform.id === 'desktop' && (
+            <Button
+              variant="outlined"
+              disabled={parsing}
+              onClick={() => fileInputRef.current?.click()}
+              className="border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold rounded-xl px-5 py-3 normal-case text-sm"
+            >
+              Navegador de arquivos
+            </Button>
+          )}
         </div>
 
         {/* Informações de Suporte aos Padrões */}

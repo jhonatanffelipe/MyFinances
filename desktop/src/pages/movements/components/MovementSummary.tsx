@@ -21,13 +21,13 @@ export function MovementSummary({
   };
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 xl:gap-5">
       {/* Total de Entradas */}
-      <Paper className="p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
+      <Paper className="p-4 xl:p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
           Total de entradas
         </span>
-        <p className="text-3xl font-extrabold text-emerald-600 mt-2 font-mono">
+        <p className="text-xl xl:text-2xl 2xl:text-3xl whitespace-nowrap font-extrabold text-emerald-600 mt-2 font-mono">
           +{formatCurrency(totalIncome)}
         </p>
         <p className="text-xs text-slate-400 mt-1">
@@ -36,11 +36,11 @@ export function MovementSummary({
       </Paper>
 
       {/* Total de Saídas */}
-      <Paper className="p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
+      <Paper className="p-4 xl:p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
           Total de saídas
         </span>
-        <p className="text-3xl font-extrabold text-red-600 mt-2 font-mono">
+        <p className="text-xl xl:text-2xl 2xl:text-3xl whitespace-nowrap font-extrabold text-red-600 mt-2 font-mono">
           -{formatCurrency(totalExpense)}
         </p>
         <p className="text-xs text-slate-400 mt-1">
@@ -49,12 +49,12 @@ export function MovementSummary({
       </Paper>
 
       {/* Saldo do Período */}
-      <Paper className="p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
+      <Paper className="p-4 xl:p-6 border border-slate-100 shadow-sm rounded-2xl bg-white">
         <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block">
           Saldo do período
         </span>
         <p
-          className={`text-3xl font-extrabold mt-2 font-mono ${
+          className={`text-xl xl:text-2xl 2xl:text-3xl whitespace-nowrap font-extrabold mt-2 font-mono ${
             netBalance >= 0 ? 'text-emerald-600' : 'text-red-600'
           }`}
         >

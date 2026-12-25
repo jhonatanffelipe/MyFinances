@@ -31,15 +31,17 @@ function MemberCell({ movement, compact }: { movement: Movement; compact?: boole
   if (!movement.member_name) return <span className="text-xs text-slate-400">-</span>;
   const size = compact ? 18 : 22;
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 min-w-0">
-      <MemberAvatar name={movement.member_name} size={size} />
-      <span className="truncate">{movement.member_name}</span>
+    <span className="inline-flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-700 min-w-0">
+      <span className="inline-flex items-center gap-1.5 min-w-0">
+        <MemberAvatar name={movement.member_name} size={size} />
+        <span className="truncate">{movement.member_name}</span>
+      </span>
       {movement.type === 'TRANSFER' && movement.to_member_name && (
-        <>
+        <span className="inline-flex items-center gap-1.5 min-w-0">
           <span className="text-slate-400">→</span>
           <MemberAvatar name={movement.to_member_name} size={size} />
           <span className="truncate">{movement.to_member_name}</span>
-        </>
+        </span>
       )}
     </span>
   );
@@ -261,7 +263,7 @@ export function MovementTable({
                             <span className="w-1.5 h-1.5 rounded-full bg-slate-500" /> Fatura
                           </span>
                         </TableCell>
-                        <TableCell className="text-sm font-extrabold text-right font-mono text-slate-900">
+                        <TableCell className="text-sm font-extrabold text-right font-mono whitespace-nowrap text-slate-900">
                           - {formatCurrency(row.amount)}
                         </TableCell>
                       </TableRow>
@@ -363,7 +365,7 @@ export function MovementTable({
                                           )}
                                         </td>
                                         <td
-                                          className={`py-2 px-3 text-right font-mono font-bold ${
+                                          className={`py-2 px-3 text-right font-mono font-bold whitespace-nowrap ${
                                             child.type === 'INCOME'
                                               ? 'text-emerald-600'
                                               : 'text-slate-800'
@@ -479,7 +481,7 @@ export function MovementTable({
                       )}
                     </TableCell>
                     <TableCell
-                      className={`text-sm font-bold text-right font-mono ${
+                      className={`text-sm font-bold text-right font-mono whitespace-nowrap ${
                         row.type === 'INCOME' ? 'text-emerald-600' : row.type === 'TRANSFER' ? 'text-blue-600' : 'text-slate-900'
                       }`}
                     >

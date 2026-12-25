@@ -29,7 +29,7 @@ export function MemberTotalsChart({ data, highlightId }: { data: DashboardData['
       {data.length === 0 ? (
         <div className="h-40 flex items-center justify-center text-slate-400 text-sm">Nenhum lançamento no mês.</div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-4 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_330px] gap-4 items-center">
           <div className="w-full h-[220px]">
             <BarChart
               dataset={data.map((m) => ({ name: m.name.split(' ')[0], income: m.income, expense: m.expense }))}
@@ -51,7 +51,7 @@ export function MemberTotalsChart({ data, highlightId }: { data: DashboardData['
                 className={`py-2 px-2 flex items-center justify-between gap-3 rounded-lg ${m.memberId === highlightId ? 'bg-emerald-50/70' : ''}`}
               >
                 <span className="font-semibold text-slate-800 truncate">{m.name}</span>
-                <span className="font-mono text-right">
+                <span className="font-mono text-right whitespace-nowrap">
                   <span className="text-emerald-700">+{formatCurrency(m.income)}</span>
                   <span className="text-slate-400"> · </span>
                   <span className="text-slate-900">-{formatCurrency(m.expense)}</span>
