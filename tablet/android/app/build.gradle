@@ -1,0 +1,65 @@
+apply plugin: 'com.android.application'
+
+// Versão: a do tablet/package.json. 2.1.0 -> versionCode 20100
+def appVersion = new groovy.json.JsonSlurper().parse(file('../../package.json')).version
+def appVersionCode = appVersion.tokenize('.').collect { it as int }.with { it[0] * 10000 + it[1] * 100 + it[2] }
+
+// Chave de assinatura: variáveis de ambiente (GitHub Actions) ou android/keystore.properties
+// (criado por `yarn tablet:keystore`, fora do git). Sem nenhuma das duas, assina com a chave de
+// debug desta máquina: serve para testar, mas não atualiza por cima do APK da release.
+def signing = new Properties()
+def signingFile = rootProject.file('keystore.properties')
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+def signingValue = { env, key -> System.getenv(env) ?: signing.getProperty(key) }
+def signingStore = signingValue('TABLET_KEYSTORE_FILE', 'storeFile')
+
+android {
+    namespace = "com.myfinances.tablet"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.myfinances.tablet"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode appVersionCode
+        versionName appVersion
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    signingConfigs {
+        if (signingStore) {
+            release {
+                storeFile file(signingStore)
+                storePassword signingValue('TABLET_KEYSTORE_PASSWORD', 'storePassword')
+                keyAlias signingValue('TABLET_KEY_ALIAS', 'keyAlias')
+                keyPassword signingValue('TABLET_KEYSTORE_PASSWORD', 'storePassword')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingStore ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'

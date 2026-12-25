@@ -1,0 +1,38 @@
+/* Estilos do desktop (tokens, cartões, fontes) + ajustes de toque */
+@import '../../desktop/src/index.css';
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Alvos de toque: os ícones das tabelas foram desenhados para o mouse */
+@media (pointer: coarse) {
+  .MuiIconButton-sizeSmall {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  td button:not(.MuiButtonBase-root) {
+    min-width: 36px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .MuiMenuItem-root {
+    min-height: 44px;
+  }
+}
+
+/* As colunas do desktop têm largura fixa em px; no tablet o espaço vai para a descrição */
+.MuiTable-root .MuiTableCell-root {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.MuiTable-root .MuiTableCell-head[width] {
+  width: auto;
+}

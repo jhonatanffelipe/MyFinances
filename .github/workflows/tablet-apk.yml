@@ -1,0 +1,87 @@
+# Compila o APK do tablet.
+# - Tag vX.Y.Z: assina com a sua chave, cria (ou atualiza) o Release e anexa o APK.
+# - Botão "Run workflow": gera um APK para testar, na aba Artifacts da execução.
+name: APK do tablet
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_KEYSTORE: ${{ secrets.TABLET_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir versão e chave
+        run: |
+          VERSION=$(node -p "require('./tablet/package.json').version")
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            [ "$GITHUB_REF_NAME" = "v$VERSION" ] || { echo "::error::A tag é $GITHUB_REF_NAME, mas tablet/package.json está em $VERSION."; exit 1; }
+            [ "$HAS_KEYSTORE" = true ] || { echo "::error::Falta a chave de assinatura. Rode 'yarn tablet:keystore' uma vez e execute este workflow de novo."; exit 1; }
+          elif [ "$HAS_KEYSTORE" != true ]; then
+            echo "::warning::Sem chave de assinatura: este APK é só para teste. Para instalar o da release depois, será preciso desinstalar este."
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: tablet/yarn.lock
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Instalar dependências
+        run: yarn --cwd tablet install --frozen-lockfile
+
+      - name: Compilar as telas
+        run: yarn --cwd tablet sync
+
+      - name: Preparar a chave
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          TABLET_KEYSTORE_BASE64: ${{ secrets.TABLET_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$TABLET_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/tablet.jks"
+          echo "TABLET_KEYSTORE_FILE=$RUNNER_TEMP/tablet.jks" >> "$GITHUB_ENV"
+
+      - name: Gerar o APK
+        working-directory: tablet/android
+        env:
+          TABLET_KEYSTORE_PASSWORD: ${{ secrets.TABLET_KEYSTORE_PASSWORD }}
+          TABLET_KEY_ALIAS: myfinances-tablet
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/out/MyFinances-Tablet-$VERSION.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MyFinances-Tablet-${{ env.VERSION }}
+          path: out/*.apk
+
+      - name: Publicar no Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK="out/MyFinances-Tablet-$VERSION.apk"
+          { cat "versions/v$VERSION/README.md"; printf '\n## SHA-256\n\n```\n%s  %s\n```\n' "$(sha256sum "$APK" | cut -d' ' -f1)" "$(basename "$APK")"; } > notes.md
+          if gh release view "v$VERSION" > /dev/null 2>&1; then
+            gh release upload "v$VERSION" "$APK" --clobber
+          else
+            gh release create "v$VERSION" "$APK" "versions/v$VERSION/setup.sql" --verify-tag --title "MyFinances v$VERSION" --notes-file notes.md
+          fi

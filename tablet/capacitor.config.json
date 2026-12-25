@@ -1,0 +1,10 @@
+{
+  "appId": "com.myfinances.tablet",
+  "appName": "MyFinances Tablet",
+  "webDir": "dist",
+  "backgroundColor": "#f8fafc",
+  "loggingBehavior": "debug",
+  "plugins": {
+    "SystemBars": { "style": "LIGHT" }
+  }
+}
