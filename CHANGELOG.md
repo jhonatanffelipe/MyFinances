@@ -7,6 +7,28 @@ Cada versão diz se exige **migração de banco**. Quando exige, rode no **SQL E
 projeto Supabase os arquivos de `migrations/` listados, na ordem (ou o `setup.sql` completo,
 que é idempotente). O app bloqueia com uma mensagem clara enquanto o banco estiver atrás.
 
+## [2.1.0] — 2026-12-25
+
+> **Sem migração de banco:** o schema continua na versão **1**. O tablet usa o mesmo projeto
+> Supabase e a mesma Edge Function `pair-device` da 2.0.0.
+
+### Adicionado
+- **App para tablet Android** (`tablet/`): todas as telas, filtros e funções do desktop, em
+  **retrato e paisagem**. É um app separado (`com.myfinances.tablet`); o do celular não muda.
+  - Funciona offline e sincroniza como os outros apps; a sessão fica cifrada no Android Keystore.
+  - Primeiro acesso lendo o QR do computador ("Sou eu" ou "Sou outra pessoa"), por código de
+    convite ou informando o banco.
+  - Também gera o QR de "Conectar celular" e aprova pedidos, como o computador.
+  - Em retrato, o menu lateral vira uma gaveta; calendários e botões têm tamanho de toque.
+- APK do tablet gerado pelo **GitHub Actions** ao publicar a tag (`.github/workflows/tablet-apk.yml`).
+
+### Alterado
+- As regras de dados das telas foram para `desktop/src/api/dataApi.ts`, usadas pelo desktop e
+  pelo tablet.
+- Telas do desktop mais adaptáveis em janelas estreitas (cards, filtros e tabela de
+  movimentações) e calendário com os textos em português. Entram no próximo instalador do
+  desktop: Windows, macOS e celular continuam na 2.0.0.
+
 ## [2.0.0] — 2026-11-07
 
 > **Migração de banco obrigatória:** instalação nova. Rode o `setup.sql` completo

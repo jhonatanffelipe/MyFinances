@@ -1,5 +1,5 @@
 -- =====================================================================
--- MyFinances 2.0.0 · setup.sql (GERADO por yarn db:bundle — não editar)
+-- MyFinances 2.1.0 · setup.sql (GERADO por yarn db:bundle — não editar)
 -- Cole tudo no SQL Editor do seu projeto Supabase e clique em Run.
 -- Pode ser executado de novo: os comandos são idempotentes.
 -- =====================================================================

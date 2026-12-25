@@ -2,7 +2,7 @@
 
 # 💰 MyFinances
 
-**Controle financeiro da família**, com apps para desktop e Android que funcionam
+**Controle financeiro da família**, com apps para desktop, celular e tablet Android que funcionam
 **offline** e sincronizam em tempo real com o **seu próprio projeto Supabase**.
 
 [![Release](https://img.shields.io/github/v/release/jhonatanffelipe/MyFinances?color=10b981&label=vers%C3%A3o)](https://github.com/jhonatanffelipe/MyFinances/releases/latest)
@@ -57,11 +57,20 @@
   </tr>
 </table>
 
-## 📱 Android
+## 📱 Celular Android
 
 <img src="docs/images/mobile-screens.png" alt="Telas do app Android: dashboard, gastos por cartão e fixos, movimentações, lançamentos fixos e menu" width="100%">
 
 <p align="center"><sub>Dashboard da família · Cartões e fixos do mês · Movimentações · Lançamentos fixos · Menu</sub></p>
+
+## 📲 Tablet Android
+
+<img src="docs/images/tablet-screens.png" alt="App de tablet em paisagem, com o dashboard e o menu lateral, e em retrato, com as movimentações e os filtros" width="100%">
+
+Um app próprio para tablet, com **todas as telas, filtros e funções do desktop**, em retrato e
+paisagem. Baixe o `MyFinances-Tablet-2.1.0.apk` em
+[Releases](https://github.com/jhonatanffelipe/MyFinances/releases/tag/v2.1.0). O app do celular
+continua o mesmo e os dois podem ser usados juntos na mesma conta.
 
 > As telas usam uma família de demonstração (Ana, Rafael e Lucas Souza) com dados fictícios.
 
@@ -71,6 +80,7 @@
 |---|---|---|
 | **Desktop (Windows e macOS)** | [`desktop/`](desktop/README.md) | Electron + React + MUI + sql.js |
 | **Mobile (Android)** | [`mobile/`](mobile/README.md) | React Native (Expo) + expo-sqlite |
+| **Tablet (Android)** | [`tablet/`](tablet/README.md) | Capacitor + as telas do `desktop/` + sql.js |
 | **Core compartilhado** | `packages/core/` | TypeScript puro: schema local, repositórios, use cases e `SyncEngine` |
 | **Banco** | `supabase/` | Migrações SQL (RLS), `setup.sql` e a Edge Function `pair-device` |
 
@@ -107,6 +117,10 @@ cd desktop && yarn install && yarn dev
 
 # Mobile
 cd mobile && yarn install && yarn android
+
+# Tablet (telas do desktop num app Android)
+cd tablet && yarn install && yarn dev      # no navegador
+cd tablet && yarn apk                      # gera o APK (precisa do Android SDK e do JDK 21)
 ```
 
 Ao mudar qualquer arquivo em `supabase/migrations/`, rode `yarn db:bundle` para gerar de novo
@@ -114,8 +128,15 @@ o `supabase/setup.sql`.
 
 ## 📦 Versões e instaladores
 
-Baixe os instaladores (Windows, macOS e Android) em
-[Releases](https://github.com/jhonatanffelipe/MyFinances/releases). A pasta
+| Aparelho | Arquivo | Versão |
+|---|---|---|
+| Tablet Android | [MyFinances-Tablet-2.1.0.apk](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.1.0/MyFinances-Tablet-2.1.0.apk) | 2.1.0 |
+| Celular Android | [MyFinances-2.0.0.apk](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-2.0.0.apk) | 2.0.0 |
+| Windows 10/11 | [MyFinances-Setup-2.0.0.exe](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-Setup-2.0.0.exe) | 2.0.0 |
+| macOS (Apple Silicon) | [MyFinances-2.0.0-arm64.dmg](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-2.0.0-arm64.dmg) | 2.0.0 |
+
+A pasta
 [`versions/`](versions/README.md) guarda, por versão, o `setup.sql`, as migrações, a Edge
 Function, o guia e as notas, além do passo a passo para montar uma versão nova
-(`yarn build:win`, `yarn build:mac`, `yarn eas:apk` e `yarn release:assets`).
+(`yarn build:win`, `yarn build:mac`, `yarn eas:apk`, `yarn tablet:keystore` e
+`yarn release:assets`). O APK do tablet é gerado pelo GitHub Actions ao publicar a tag.
