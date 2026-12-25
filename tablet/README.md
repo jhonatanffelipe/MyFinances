@@ -50,7 +50,8 @@ yarn tablet:keystore
 
 Ele cria a chave em `~/.myfinances/` (fora do repositório) e a guarda nos secrets do GitHub.
 **Faça backup da pasta.** Sem a chave, o build local usa a chave de debug da máquina, e a tag
-não publica o Release.
+não publica o Release (só **Run workflow** com a opção *publicar* marcada, que usa uma chave
+temporária: a versão seguinte vai exigir desinstalar o app antes).
 
 ## Versão
 
