@@ -68,8 +68,8 @@
 <img src="docs/images/tablet-screens.png" alt="App de tablet em paisagem, com o dashboard e o menu lateral, e em retrato, com as movimentações e os filtros" width="100%">
 
 Um app próprio para tablet, com **todas as telas, filtros e funções do desktop**, em retrato e
-paisagem. Baixe o `MyFinances-Tablet-2.1.0.apk` em
-[Releases](https://github.com/jhonatanffelipe/MyFinances/releases/tag/v2.1.0). O app do celular
+paisagem. Baixe o `MyFinances-Tablet-2.1.1.apk` em
+[Releases](https://github.com/jhonatanffelipe/MyFinances/releases/tag/v2.1.1). O app do celular
 continua o mesmo e os dois podem ser usados juntos na mesma conta.
 
 > As telas usam uma família de demonstração (Ana, Rafael e Lucas Souza) com dados fictícios.
@@ -130,7 +130,7 @@ o `supabase/setup.sql`.
 
 | Aparelho | Arquivo | Versão |
 |---|---|---|
-| Tablet Android | [MyFinances-Tablet-2.1.0.apk](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.1.0/MyFinances-Tablet-2.1.0.apk) | 2.1.0 |
+| Tablet Android | [MyFinances-Tablet-2.1.1.apk](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.1.1/MyFinances-Tablet-2.1.1.apk) | 2.1.1 |
 | Celular Android | [MyFinances-2.0.0.apk](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-2.0.0.apk) | 2.0.0 |
 | Windows 10/11 | [MyFinances-Setup-2.0.0.exe](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-Setup-2.0.0.exe) | 2.0.0 |
 | macOS (Apple Silicon) | [MyFinances-2.0.0-arm64.dmg](https://github.com/jhonatanffelipe/MyFinances/releases/download/v2.0.0/MyFinances-2.0.0-arm64.dmg) | 2.0.0 |

@@ -7,6 +7,12 @@ Cada versão diz se exige **migração de banco**. Quando exige, rode no **SQL E
 projeto Supabase os arquivos de `migrations/` listados, na ordem (ou o `setup.sql` completo,
 que é idempotente). O app bloqueia com uma mensagem clara enquanto o banco estiver atrás.
 
+## [2.1.1] — 2026-12-25
+
+### Corrigido
+- **Tablet:** as faixas do sistema (relógio em cima e navegação embaixo) ficavam brancas ao lado
+  do menu escuro. Agora têm a cor do menu, com os ícones claros.
+
 ## [2.1.0] — 2026-12-25
 
 > **Sem migração de banco:** o schema continua na versão **1**. O tablet usa o mesmo projeto

@@ -1,7 +1,7 @@
 {
   "name": "myfinances-tablet",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "MyFinances para tablet Android: as mesmas telas e funções do desktop, em retrato e paisagem.",
   "type": "module",
   "scripts": {

@@ -3,7 +3,7 @@
 Este guia é para quem vai usar o MyFinances com a própria família. Você cria um banco grátis
 no Supabase (os dados ficam só com você), instala o app no computador e conecta os celulares.
 
-Tempo estimado: 15 minutos. Baixe os arquivos nas páginas das versões 2.0.0 e 2.1.0 em
+Tempo estimado: 15 minutos. Baixe os arquivos nas páginas das versões 2.0.0 e 2.1.1 em
 [Releases](https://github.com/jhonatanffelipe/MyFinances/releases):
 
 | Arquivo | Para quê |
@@ -11,7 +11,7 @@ Tempo estimado: 15 minutos. Baixe os arquivos nas páginas das versões 2.0.0 e 
 | `MyFinances-Setup-2.0.0.exe` | Instalador do Windows (64 bits) |
 | `MyFinances-2.0.0-arm64.dmg` | Instalador do macOS (Apple Silicon: M1 ou mais novo) |
 | `MyFinances-2.0.0.apk` | App para celular Android |
-| `MyFinances-Tablet-2.1.0.apk` | App para tablet Android (tudo do desktop, em retrato e paisagem) |
+| `MyFinances-Tablet-2.1.1.apk` | App para tablet Android (tudo do desktop, em retrato e paisagem) |
 | `setup.sql` | Script que cria o banco no Supabase |
 | `pair-device/index.ts` | (Opcional) Conectar o celular pelo QR sem digitar senha |
 
@@ -109,7 +109,7 @@ pausado ou "rode o setup.sql").
 **Instalar o app no celular:** abra o `MyFinances-2.0.0.apk` no Android e permita instalar
 apps desta fonte quando o celular pedir.
 
-**Instalar o app no tablet:** abra o `MyFinances-Tablet-2.1.0.apk` no tablet e permita instalar
+**Instalar o app no tablet:** abra o `MyFinances-Tablet-2.1.1.apk` no tablet e permita instalar
 apps desta fonte. Para conectar, siga os mesmos passos do celular abaixo: **Ler QR do
 computador** no tablet e o QR de **Conectar celular** na tela do computador. Quem só tem o
 tablet pode usar **Criar meu banco** e fazer tudo por ele.

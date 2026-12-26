@@ -7,6 +7,7 @@ CHANGELOG daquela versão.
 
 | Versão | Data | Plataformas | Migração de banco | Notas |
 |---|---|---|---|---|
+| [v2.1.1](v2.1.1/README.md) | 2026-12-25 | Tablet Android (os outros apps seguem na 2.0.0) | Não precisa (schema 1) | Barras do sistema na cor do menu |
 | [v2.1.0](v2.1.0/README.md) | 2026-12-25 | Tablet Android (os outros apps seguem na 2.0.0) | Não precisa (schema 1) | App para tablet com tudo do desktop |
 | [v2.0.0](v2.0.0/README.md) | 2026-11-07 | Windows, macOS, Android | Instalação nova (`setup.sql`, schema 1) | Família, Supabase próprio e offline-first |
 | v1.0.0 | — | Windows, Android | — | SQLite compartilhado pelo OneDrive (tag `v1.0.0`) |
